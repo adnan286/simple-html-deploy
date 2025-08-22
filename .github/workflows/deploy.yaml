@@ -3,7 +3,7 @@ name: Deploy Website to EC2
 on:
   push:
     branches:
-      - main   # jab main branch pe push hoga tab run karega
+      - main
 
 jobs:
   deploy:
@@ -21,3 +21,4 @@ jobs:
           key: ${{ secrets.EC2_SSH_KEY }}
           source: "index.html"
           target: "/var/www/html/"
+          overwrite: true   
